@@ -8,6 +8,53 @@ export interface PasswordStrengthMeterProps {
   className?: string;
 }
 
+const getBarColorStyle = (
+  strength: number,
+  index: number
+): React.CSSProperties => {
+  if (index < strength) {
+    const colorMap: { [key: number]: string } = {
+      1: "red",
+      2: "orange",
+      3: "yellowgreen",
+      4: "green",
+    };
+
+    return {
+      backgroundColor: colorMap[strength] || "gray",
+    };
+  }
+  return {
+    backgroundColor: "rgb(75, 85, 99)",
+  };
+};
+
+const styles = {
+  container: {
+    marginTop: "0.5rem",
+  },
+  header: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "0.25rem",
+  },
+  headerText: {
+    fontSize: "0.75rem",
+    color: "rgb(156, 163, 175)",
+  },
+  meterBarContainer: {
+    display: "flex",
+    gap: "0.25rem",
+  },
+  meterBar: {
+    height: "0.25rem",
+    width: "25%",
+    borderRadius: "9999px",
+    transition: "background-color 0.3s ease",
+  },
+};
+
 export const PasswordStrengthMeter: React.FC<PasswordStrengthMeterProps> = ({
   password,
   showCriteria = true,
@@ -16,19 +63,24 @@ export const PasswordStrengthMeter: React.FC<PasswordStrengthMeterProps> = ({
   const strength = calculateStrength(password);
 
   return (
-    <div className={`mt-2 ${className}`}>
-      <div className="flex justify-between items-center mb-1">
-        <span className="text-xs text-gray-400">Password strength</span>
-        <span className="text-xs text-gray-400">{getStrengthText(strength)}</span>
+    <div
+      style={styles.container}
+      className={`password-strength-meter-container ${className}`}
+    >
+      <div style={styles.header}>
+        <span style={styles.headerText}>Password strength</span>
+        <span style={styles.headerText}>{getStrengthText(strength)}</span>
       </div>
 
-      <div className="flex space-x-1">
+      <div style={styles.meterBarContainer}>
         {[...Array(4)].map((_, index) => (
           <div
             key={index}
-            className={`h-1 w-1/4 rounded-full transition-colors duration-300 ${
-              index < strength ? getStrengthColor(strength) : "bg-gray-600"
-            }`}
+            style={{
+              ...styles.meterBar,
+              ...getBarColorStyle(strength, index),
+            }}
+            className="meter-bar"
           />
         ))}
       </div>

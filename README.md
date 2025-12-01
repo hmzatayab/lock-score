@@ -1,12 +1,12 @@
 # 🔒 lock-score: React Password Strength Meter
 
-A lightweight, zero-dependency React component to check and visually display password strength and validation criteria. Built with **TypeScript** and **Tailwind CSS** utility classes (for easy integration).
+A lightweight, zero-dependency React component to check and visually display password strength and validation criteria. Built with **TypeScript** utility classes (for easy integration).
 
 ![License](https://img.shields.io/npm/l/lock-score)
 ![Size](https://img.shields.io/bundlephobia/minzip/lock-score)
 ![Downloads](https://img.shields.io/npm/dt/lock-score)
 
-![lock-score Demo](https://raw.githubusercontent.com/hmzatayab/lock-score/src/assets/lock-score.gif)
+<img src="https://github-production-user-asset-6210df.s3.amazonaws.com/109144839/520893547-fa1afa38-6702-41f2-b077-7a8a2f2b2d8d.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20251201%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251201T164837Z&X-Amz-Expires=300&X-Amz-Signature=d817cf51058ca9dcb3ad72215c11d4ebf52ddf236549c191457d7c2c09523654&X-Amz-SignedHeaders=host" alt="Dark Mode UI Example" width="500"/>
 
 ## ✨ Features
 * **Visual Strength Bar:** Displays password strength using a 4-level color-coded bar (ranging from Very Weak to Strong).
@@ -20,7 +20,6 @@ A lightweight, zero-dependency React component to check and visually display pas
 ## 📦 Installation
 You can install this package in your React project using `npm` or `yarn`.
 
-**Note:** This component uses Tailwind CSS utility classes for its styling (e.g., `bg-green-500`, `text-xs`). If you are not using Tailwind CSS in your project, you will need to apply custom CSS to match the intended look.
 
 ```bash
 npm install lock-score
